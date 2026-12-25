@@ -38,7 +38,7 @@ const currentPage=()=>Object.hasOwnProperty.call(pages,location.hash.slice(1))?l
 let site=catalog.sites.find(s=>s.id===Marine.load("site","100996"))||catalog.sites[0];
 let favorites=Marine.load("favorites",[]).filter(id=>lookup(id)), page=currentPage();
 let selection={},view={}, metric="wind", days=1, expanded=false, dialog="",focusBefore,toastTimer;
-let forecastIndex=0, mapMode="site", zoom=0, fetchStart=0;
+let forecastIndex=0, mapMode="water", zoom=0, fetchStart=0;
 function notify(s){clearTimeout(toastTimer);$("#toast").textContent=s;$("#toast").classList.add("shown");toastTimer=setTimeout(()=>$("#toast").classList.remove("shown"),2800)}
 function star(s) {
   const fav=favorites.includes(s.id), title=(fav?"Poista suosikeista – ":"Lisää suosikiksi – ")+s.name;
@@ -224,9 +224,12 @@ function pick(kind,id){
     metric=kind==="wave"?"waves":kind;
     view=getView();if(expanded)loadWind();
   }
-  mapMode=kind;
+  if(page!=="kartta"||kind!=="site")mapMode=kind;
   render();
-  if(kind==="site"||page==="kartta")window.scrollTo(0,0);
+  if(page==="kartta"){
+    const info=$(".mapInfo");
+    if(info&&info.getBoundingClientRect().top<0)info.scrollIntoView({block:"start"});
+  } else if(kind==="site")window.scrollTo(0,0);
 }
 function toggleStar(id) {
   const remove=favorites.includes(id);
@@ -241,7 +244,7 @@ function toggleStar(id) {
   }
 }
 function changePage(){
-  page=currentPage();mapMode="site";
+  page=currentPage();mapMode="water";zoom=0;
   if(page==="ennuste")loadForecast();
   closeDialog();render();window.scrollTo(0,0);
 }
@@ -263,6 +266,12 @@ document.addEventListener("click",e=>{
     expanded=!expanded;
     if(expanded)loadWind();
     $(".monitor").outerHTML=monitor();
+  }
+  if(act==="maphistory"){
+    metric="water";days=3;
+    location.hash="havainnot";
+    window.addEventListener("hashchange",()=>$("#history").scrollIntoView({block:"start"}),{once:true});
+    return;
   }
   if(act==="temperature"){
     metric="water";days=3;replaceHistory();$("#history").scrollIntoView({block:"start",behavior:"smooth"});
@@ -287,5 +296,5 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&now()-fet
 window.addEventListener("DOMContentLoaded",()=>{
   $("#rail").innerHTML='<div class="bar"><h2>Sääasemat</h2><span class="count">40</span></div>'+searchBox("site");
   render();refresh();
-  setInterval(()=>{if(!document.hidden){if(now()-fetchStart>=300)refresh();else if(page==="ennuste")update()}},60000);
+  setInterval(()=>{if(!document.hidden){if(now()-fetchStart>=300)refresh();else if(page==="ennuste"||page==="kartta"&&mapMode==="water")update()}},60000);
 });

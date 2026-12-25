@@ -12,6 +12,14 @@ Suomen rannikon merisää puhelimelle ja tietokoneelle. Sivu perustuu Luodon Sai
 
 Luoto merkitsee pintaveden nopean viilenemisen, jos saman poijun lämpötila laskee vähintään 2 °C kuudessa tunnissa tai 3 °C vuorokaudessa kahdessa peräkkäisessä vertailussa. Yli 90 minuutin mittauskatko katkaisee vertailun. Yli kolme tuntia vanha mittaus ei tuota ajankohtaista ilmoitusta. Kyseessä on Luodon oma suuntaa antava arvio. Jäähtyminen ei yksin vahvista [kumpuamista](https://www.ilmatieteenlaitos.fi/kumpuaminen).
 
+## [Pintavesikartta](https://leimis40.github.io/luoto/#kartta)
+
+Kartta avautuu suoraan pintalämpötiloihin. Luvut ovat poijujen mittauksia. Valitse lämpötila nähdäksesi aseman, mittausajan ja lämpötilan muutoksen 6 ja 24 tunnissa. Valkoinen reunus osoittaa valitun poijun.
+
+- Oranssi alanuoli osoittaa mahdollista kumpuamista viimeisimmän tuoreen mittauksen perusteella.
+- Vinonuoli ja katkoviiva osoittavat aiemman nopean laskun viimeisten 72 tunnin aikana.
+- Kello ja harmaa lukema tarkoittavat yli kolme tuntia vanhaa mittausta. Ontto piste tarkoittaa, ettei poijulta ole viikon ajalta pintalämpötilaa.
+
 ## Tekniikka ja tietosuoja
 
 Staattinen sivu toimii GitHub Pagesissa suoraan main-haaran juuresta. Paikallinen esikatselu onnistuu komennolla `python3 -m http.server 8271 --bind 127.0.0.1` ja avaamalla selaimessa `http://127.0.0.1:8271/`.

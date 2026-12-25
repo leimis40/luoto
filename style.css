@@ -354,3 +354,64 @@ footer button:hover,footer a:hover{color:var(--mint)}
   .chartcard:has(#map) .tabs{display:grid;grid-template-columns:repeat(2,1fr)}
   .chartcard:has(#map) .tabs button{text-align:center;padding:8px 0}
 }
+
+/* Pintavesikartta */
+.seaKey,.seaKey>span,.selectedBuoy,.selectedChanges,.waterFoot,.notices,.noticeLink{display:flex;align-items:center}
+.seaKey{flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#c7dce7;padding:15px 0}
+.seaKey>span{gap:7px}
+.seaKey b{font-size:13px;color:var(--white)}
+.seaKey .oldKey{color:var(--muted);margin-left:auto}
+.keyArrow{font-style:normal;font-size:16px;line-height:20px;text-align:center;width:22px;border-radius:6px;color:#28180b;background:var(--amber);border:1px solid var(--amber);font-weight:800}
+.keyArrow.past{color:#ffca91;background:#382e2b;border-style:dashed}
+.notices{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.noticeLink{flex-wrap:wrap;gap:2px 8px;padding:7px 10px;background:#3c2d25;border:1px solid #d99356;border-radius:9px;color:#ffd2a3;font-size:13px}
+.noticeLink.earlier{border-style:dashed}
+.noticeLink span{font-weight:700}
+.buoyInfo{margin:0 0 12px;gap:6px 12px;padding:10px 15px;border-radius:12px;background:#081e2c;scroll-margin-top:12px}
+.selectedBuoy,.selectedChanges{flex-wrap:wrap;gap:6px 12px}
+.selectedBuoy .textbtn{min-height:32px}
+.selectedBuoy>b{color:var(--white);font-size:18px}
+.selectedBuoy .oldReading{color:var(--muted)}
+.selectedChanges b{color:#e6f4f9;font-weight:600}
+.selectedChanges span+span{border-left:1px solid #355467;padding-left:12px}
+.waterNotice{flex-basis:100%;color:#ffc480}
+.waterFoot{flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:13px;margin-top:8px;color:#d9ecf4}
+.waterFoot button{font-size:14px}
+.coords{color:var(--muted);font-size:12px}
+.mapCard .note{margin-top:9px}
+.buoyDot,.waterTag{position:absolute;display:flex;align-items:center;justify-content:center;--tag:#79f1dc;--bg:#092c3c;--fg:#c3fff4}
+.buoyDot{width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.buoyDot:before{content:"";width:8px;height:8px;border:2px solid #092837;border-radius:50%;background:var(--tag)}
+.buoyDot.unseen:before{border:1.6px solid #acbfcb;background:#123748;width:6px;height:6px}
+.buoyDot.picked:before,.buoyDot:hover:before{box-shadow:0 0 0 2px #fff,0 0 0 5px #bddfff38}
+.waterTag{gap:3px;white-space:nowrap;z-index:2;line-height:1;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--fg);background:var(--bg);border:1.5px solid var(--tag);border-radius:9px;box-shadow:0 3px 6px #04151e70}
+.waterTag b{font-size:17px;font-weight:800}
+.waterTag.cooling,.buoyDot.cooling{--bg:#ffb16d;--tag:#ffb16d;--fg:#311b0d}
+.waterTag.earlier,.buoyDot.earlier{--bg:#342c28;--tag:#ffb16d;--fg:#ffd3a3;border-style:dashed}
+.buoyDot.earlier{border:0}
+.waterTag.old,.buoyDot.old{--bg:#213441;--fg:#c2d2db;--tag:#9fb0bb}
+.waterTag.old.earlier{--tag:#ffb16d}
+.waterTag.old.earlier b{color:#ffb16d}
+.waterTag.picked,.waterTag:hover,.waterTag:focus-visible{outline:2px solid #fff;outline-offset:1px;z-index:3}
+@media(max-width:680px){
+  .mapInfo.buoyInfo{gap:6px;padding:9px 10px}
+  .selectedBuoy{width:100%;gap:3px 8px}
+  .selectedBuoy .textbtn{font-size:14px;min-height:28px;gap:5px}
+  .selectedBuoy>b{font-size:16px;margin-left:auto}
+  .selectedBuoy>span{font-size:12px}
+  .selectedChanges{font-size:12.5px}
+  .seaKey{font-size:12px;padding:11px 0;gap:7px 14px}
+  .seaKey .oldKey{margin-left:0}
+  .seaKey>span{gap:5px}
+  .seaKey .keyArrow{font-size:14px;width:19px;line-height:17px}
+  .waterTag{font-size:12.5px;border-radius:8px;gap:2px}
+  .waterTag b{font-size:15px}
+  #map.seaMap{height:clamp(470px,64vh,655px)}
+}
+@media(max-width:365px){#map.seaMap{min-height:600px}}
+.seaKey b{display:inline-grid;place-items:center;min-width:20px;padding:1px 5px;background:#1a3e50;border-radius:6px;font-size:12px}
+.notices{max-height:102px;overflow:auto;scrollbar-color:#426578 transparent;scrollbar-width:thin}
+@media(max-width:680px){
+  .notices{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;margin-bottom:5px}
+  .noticeLink{flex-shrink:0;gap:6px;font-size:12px;min-height:36px}
+}
