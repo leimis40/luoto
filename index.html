@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081b28">
+  <meta name="description" content="Suomen rannikon merisää. Tarkista tuuli, aallokko, pintaveden lämpötila, vedenkorkeus ja mahdollinen kumpuaminen. Katso 48 tunnin ennuste sekä mittausasemat kartalla.">
+  <title>Luoto · Merisää</title>
+  <link rel="icon" href="luoto.svg" type="image/svg+xml">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1.0">
+  <script defer src="stations.js?v=1.0"></script>
+  <script defer src="marine.js?v=1.0"></script>
+  <script defer src="app.js?v=1.0"></script>
+  <script defer src="charts.js?v=1.0"></script>
+  <script defer src="map.js?v=1.0"></script>
+</head>
+<body>
+  <header><div class="top">
+    <a class="brand" href="#havainnot"><img src="luoto.svg" width="40" height="40" alt="">Luoto</a>
+    <nav id="nav" aria-label="Päänavigointi"></nav>
+    <div id="actions"></div>
+  </div></header>
+  <div class="layout">
+    <aside id="rail" aria-label="Sääasemat"></aside>
+    <main>
+      <div id="alerts" role="status"></div>
+      <section id="main"></section>
+      <footer>
+        <span><a href="https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi" target="_blank" rel="noopener">Ilmatieteen laitos</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        <a href="https://www.ilmatieteenlaitos.fi/merisaa-ja-itameri" target="_blank" rel="noopener">Merisää ↗</a>
+        <a href="https://www.ilmatieteenlaitos.fi/varoitukset" target="_blank" rel="noopener">Varoitukset ↗</a>
+        <button data-do="info">Tietoa Luodosta</button>
+      </footer>
+    </main>
+  </div>
+  <div id="veil" hidden></div>
+  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle" hidden></section>
+  <div id="toast" role="status"></div>
+  <noscript>Luoto tarvitsee JavaScriptin hakeakseen merisään Ilmatieteen laitokselta.</noscript>
+</body></html>

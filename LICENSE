@@ -1,0 +1,38 @@
+MIT License
+
+Copyright (c) 2026 Luoto contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Data and external services are separate from the software license.
+Ilmatieteen laitoksen avoin data: havaintoasemat, säähavainnot,
+pintaveden lämpötila, aallokko- ja vedenkorkeushavainnot sekä
+tuulen ja aallokon ennusteet. CC BY 4.0.
+https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi
+https://creativecommons.org/licenses/by/4.0/
+The station catalog in stations.js was selected, shortened,
+grouped and reformatted from the FMI open WFS service (2026-12-25).
+Observation values are rounded and displayed in graphs and lists.
+Temperature change indicators are computed by Luoto.
+Map geometry in coast.js is adapted from Natural Earth
+1:10m land and lakes (public domain). City labels are selected,
+translated and rounded from the Natural Earth populated places layer.
+https://www.naturalearthdata.com/
+DM Sans (dm-sans.woff2) is provided under the SIL Open Font License. See OFL.txt.
+No aprs.fi data or credentials are distributed in this package.
