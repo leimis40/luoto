@@ -36,3 +36,18 @@ translated and rounded from the Natural Earth populated places layer.
 https://www.naturalearthdata.com/
 DM Sans (dm-sans.woff2) is provided under the SIL Open Font License. See OFL.txt.
 No aprs.fi data or credentials are distributed in this package.
+
+SYKE (Finnish Environment Institute), VESLA 2.0, CC BY 4.0 (2026-12-26).
+https://rajapinnat.ymparisto.fi/api/vesla/2.0/
+Public marine sites in water-sites.js were selected, grouped and
+matched to weather stations. Results are filtered, rounded and summarized
+with seasonal percentiles. Daily satellite interpretations by SYKE, CC BY 4.0.
+Contains modified Copernicus Sentinel data (Sentinel-2 MSI and Sentinel-3 OLCI).
+https://www.syke.fi/fi/ymparistotieto/avoimet-rajapinnat/satelliittihavaintojen-rajapinnat
+https://creativecommons.org/licenses/by/4.0/
+Contains modified E.U. Copernicus Marine Service Information (2026).
+Baltic Sea Physics Analysis and Forecast, https://doi.org/10.48670/moi-00010
+Baltic Sea Biogeochemistry Analysis and Forecast, https://doi.org/10.48670/moi-00009
+Model values on selected levels are rounded, currents converted to speed
+and heading, and dissolved oxygen converted to mg/L. No model data is
+bundled with the website. Data providers do not endorse Luoto.

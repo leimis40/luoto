@@ -33,7 +33,7 @@ function icon(key,size=20) {return '<svg class="icon" aria-hidden="true" width="
 const types={site:"Sääasema",water:"Pintavesi",wave:"Aallokko",level:"Vedenkorkeus"};
 const allPoints=[...catalog.sites,...catalog.buoys,...catalog.gauges];
 const lookup=id=>allPoints.find(s=>s.id===id);
-const pages={"havainnot":["radar","Havainnot"],"ennuste":["chart","Ennuste 48 h"],"kartta":["map","Kartta"]};
+const pages={"havainnot":["radar","Havainnot"],"ennuste":["chart","Ennuste 48 h"],"vedenlaatu":["water","Vedenlaatu"],"kartta":["map","Kartta"]};
 const currentPage=()=>Object.hasOwnProperty.call(pages,location.hash.slice(1))?location.hash.slice(1):"havainnot";
 let site=catalog.sites.find(s=>s.id===Marine.load("site","100996"))||catalog.sites[0];
 let favorites=Marine.load("favorites",[]).filter(id=>lookup(id)), page=currentPage();
@@ -91,11 +91,11 @@ function updateLists(){
     box.innerHTML=out||'<p class="empty">Ei hakutuloksia</p>';
   }
 }
-function modal(key){
+function modal(key,custom){
   focusBefore=document.activeElement;dialog=key;
-  const title={site:"Sääasemat",water:"Pintaveden lämpötila",wave:"Aallokko",level:"Vedenkorkeus",info:"Tietoa Luodosta"}[key];
+  const title=custom?custom.title:{site:"Sääasemat",water:"Pintaveden lämpötila",wave:"Aallokko",level:"Vedenkorkeus",info:"Tietoa Luodosta"}[key];
   $("#dialog").innerHTML='<div class="bar"><h2 id="dialogtitle">'+title+'</h2><button class="iconbtn" data-do="close" aria-label="Sulje">'+icon("close")+'</button></div>'+
-     (key==="info"?info():'<div class="dialoglist">'+searchBox(key)+'</div>');
+     (custom?custom.html:key==="info"?info():'<div class="dialoglist">'+searchBox(key)+'</div>');
   $("#dialog").hidden=$("#veil").hidden=false;
   document.body.classList.add("locked");updateLists();
   $("#dialog button").focus({preventScroll:true});
@@ -106,23 +106,24 @@ function closeDialog(){
   if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});
 }
 function info(){
-  return '<div class="about"><h3>Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p>'+
+  return '<div class="about"><h3>Luoto 1.4.1 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p>'+
     '<h3>Havaintojen tulkinta</h3><p>Ajat ovat Suomen aikaa. Luoto tarkistaa havainnot noin viiden minuutin ja ennusteet puolen tunnin välein sivun ollessa näkyvissä. Viiva merkitsee puuttuvaa tietoa. Kaikki poijut eivät ole käytössä talvella.</p>'+
     '<p>Automaattivalinta suosii lähintä enintään kolme tuntia vanhaa poijuhavaintoa 120 km:n säteellä. Etäisyys on linnuntietä sääasemalta. Oranssi väri korostaa yli 30 km:n etäisyyttä tai vanhaa mittausta.</p>'+
     '<p>Hs on merkitsevä aallonkorkeus. Yksittäiset aallot voivat olla korkeampia. Aaltojen jakso on poijuhavainnoissa huippujakso ja ennusteessa keskimääräinen jaksonaika. MW tarkoittaa teoreettista keskivettä. Suunnat kertovat, mistä tuuli tai aallot tulevat.</p>'+
     '<p>Veden lämpötila voi olla syvemmällä erilainen. Tarkista ennen lähtöä <a href="https://www.ilmatieteenlaitos.fi/merisaa-ja-itameri">merisää</a> ja <a href="https://www.ilmatieteenlaitos.fi/varoitukset">varoitukset</a>. Luoto ei arvioi sukellusturvallisuutta.</p>'+
     '<h3>Aineistot</h3><p><a href="https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi">Ilmatieteen laitoksen avoin data</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a>. Asemat on ryhmitelty, havaintoja ja malliennusteita on pyöristetty ja piirretty kuvaajiksi. Lämpötilamuutosten tulkinta on Luodon oma. Karttapohja on muokattu <a href="https://www.naturalearthdata.com/">Natural Earthin</a> aineistosta.</p>'+
+    WaterView.about()+
     '<h3>Alkuperäiset aprs.fi-asemat</h3><p>Havainnot tulevat Ilmatieteen laitokselta. Nämä linkit avaavat aprs.fi:n omat asemasivut.</p><div class="aprs">'+catalog.sites.filter(s=>s.call).map(s=>'<a target="_blank" rel="noopener" href="https://aprs.fi/'+(s.call==="HARMAJA"?"weather":"info")+'/a/'+s.call+'">'+s.call+' ↗</a>').join("")+'</div><p><a href="https://github.com/leimis40/luoto">Luoto GitHubissa ↗</a></p></div>';
 }
 function compass(angle){
   let ticks="";
-  for(let i=0;i<72;i++){
-    const length=i%9===0?10:i%3===0?6:3;
-    ticks+='<path d="M92 6v'+length+'" transform="rotate('+i*5+' 92 92)" stroke="'+(i%9===0?"#edfafa":"#90b4c3")+'" stroke-width="'+(i%9===0?2:1)+'"/>';
+  for(let i=0;i<60;i++){
+    const length=i%5===0?10:5;
+    ticks+='<path d="M92 6v'+length+'" transform="rotate('+i*6+' 92 92)" stroke="'+(i===0?"#ffb16d":i%5===0?"#b8d5e0":"#648b9e")+'" stroke-width="'+(i%5===0?2:1.4)+'"/>';
   }
   return '<svg class="rose" role="img" aria-label="Tuulen tulosuunta '+dir(angle)+' '+deg(angle)+'" viewBox="0 0 184 184"><circle cx="92" cy="92" r="91" fill="#06202ee6" stroke="#90d5db55"/>'+ticks+
     '<g fill="#c6dce5" font-size="12" text-anchor="middle" font-weight="650"><text x="92" y="33">P</text><text x="157" y="96">I</text><text x="92" y="159">E</text><text x="27" y="96">L</text></g>'+
-    (finite(angle)?'<g transform="rotate('+angle+' 92 92)"><path d="M92 4L82 23 92 19 102 23Z" fill="#62f3d9"/><path d="M92 21V42" stroke="#62f3d9" stroke-width="2"/></g>':"")+
+    (finite(angle)?'<g transform="rotate('+angle+' 92 92)"><path d="M92 17L81 2H103Z" fill="#62f3d9"/><path d="M66 8Q92 0 118 8" stroke="#62f3d9" stroke-width="2"/></g>':"")+
     '<g text-anchor="middle"><text x="92" y="96" font-size="31" font-weight="700" fill="#f3fbff">'+deg(angle)+'</text><text x="92" y="117" font-size="14" font-weight="600" fill="#6fe8d5">'+dir(angle)+'</text></g></svg>';
 }
 function heading(full=false){
@@ -173,26 +174,33 @@ function render(){
   $("#actions").innerHTML='<span class="status '+(missing.length&&!busy?'bad':'')+'">'+(busy?'Päivitetään…':missing.length?'Tarkista tiedot':t?'Päivitetty '+clock(t):'Haetaan…')+'</span><button aria-label="Päivitä tiedot" title="Päivitä tiedot" class="iconbtn '+(busy?'busy':'')+'" data-do="refresh">'+icon("refresh",21)+'</button><button aria-label="Tietoa Luodosta" title="Tietoa Luodosta" class="iconbtn" data-do="info">'+icon("info",20)+'</button>';
   $("#alerts").textContent=missing.length?"Päivitys epäonnistui ("+missing.join(", ")+"). Tarkista havaintoajat ja verkkoyhteys.":"";
   updateLists();
-  $("#main").innerHTML=page==="havainnot"?hero()+'<div class="tiles">'+["water","wave","level"].map(tile).join("")+'</div>'+monitor()+historyPanel():
+  if(page==="vedenlaatu"){
+    WaterView.open(site);
+    return;
+  }
+  WaterView.leave();
+  $("#main").innerHTML=page==="havainnot"?hero()+'<div class="tiles">'+["water","wave","level"].map(tile).join("")+'</div>'+monitor()+WaterView.shortcut()+historyPanel():
       '<div class="subHead">'+heading()+'</div>'+(page==="ennuste"?forecastPanel():mapPanel());
   draw();
 }
 function draw(){
   if(page==="havainnot") drawHistory();
   else if(page==="ennuste")drawForecast();
+  else if(page==="vedenlaatu")WaterView.resize();
   else drawMap();
 }
 let raf;
 function update(){ cancelAnimationFrame(raf);raf=requestAnimationFrame(render) }
 function background(k,points,mode,force=false){return Marine.query(k,points,mode,force).then(update)}
 function refresh(force=false) {
-  if(force&&now()-fetchStart<30){notify("Päivitysten vähimmäisväli on 30 sekuntia.");return}
+  if(force&&now()-fetchStart<30){if(page==="vedenlaatu"){WaterView.refresh(true);return}notify("Päivitysten vähimmäisväli on 30 sekuntia.");return}
   fetchStart=now();
   background("weather",catalog.sites,"recent",force);
   background("weather",[site],"history",force);
   background("wave",catalog.buoys,"wave",force).then(()=>{view=getView();if(expanded)loadWind()});
   background("level",catalog.gauges,"level",force);
   if(page==="ennuste")loadForecast(force);
+  if(page==="vedenlaatu")WaterView.refresh(force);
   update();
 }
 function loadWind(){
