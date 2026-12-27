@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081b28">
+  <!-- page metadata -->
+  <title>Tuuli- ja aaltoennuste 48 h Suomen rannikolle | Luoto</title>
+  <meta name="description" content="Katso rannikon 48 tunnin merisääennuste tunneittain. Vertaa keskituulta, puuskia, aallonkorkeutta, aaltojen suuntaa ja jaksonaikaa sekä sateen ja sumun ennustetta.">
+  <link rel="canonical" href="https://luoto.pro/ennuste.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="Luoto">
+  <meta property="og:title" content="Tuuli- ja aaltoennuste 48 h Suomen rannikolle | Luoto">
+  <meta property="og:description" content="Katso rannikon 48 tunnin merisääennuste tunneittain. Vertaa keskituulta, puuskia, aallonkorkeutta, aaltojen suuntaa ja jaksonaikaa sekä sateen ja sumun ennustetta.">
+  <meta property="og:url" content="https://luoto.pro/ennuste.html">
+  <meta property="og:image" content="https://luoto.pro/luoto-merisaa.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Luoto ja Harmajan majakka auringonlaskussa">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luoto.pro/#website","url":"https://luoto.pro/","name":"Luoto","alternateName":"Luoto.pro","inLanguage":"fi","publisher":{"@type":"Organization","name":"Mirus Electrum Oy","url":"https://mirus-electrum.fi/"}},{"@type":"WebPage","@id":"https://luoto.pro/ennuste.html#webpage","url":"https://luoto.pro/ennuste.html","name":"Tuuli- ja aaltoennuste 48 h Suomen rannikolle | Luoto","description":"Katso rannikon 48 tunnin merisääennuste tunneittain. Vertaa keskituulta, puuskia, aallonkorkeutta, aaltojen suuntaa ja jaksonaikaa sekä sateen ja sumun ennustetta.","inLanguage":"fi","isPartOf":{"@id":"https://luoto.pro/#website"}}]}</script>
+  <!-- end metadata -->
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1.6.0">
+  <link rel="stylesheet" href="water.css?v=1.4.1">
+  <script defer src="stations.js?v=1.0"></script>
+  <script defer src="marine.js?v=1.5.0"></script>
+  <script defer src="pages.js?v=1.6.0"></script>
+  <script defer src="app.js?v=1.6.0"></script>
+  <script defer src="weather.js?v=1.6.0"></script>
+  <script defer src="charts.js?v=1.5.0"></script>
+  <script defer src="map.js?v=1.4.1"></script>
+  <script defer src="water-sites.js?v=1.4.1"></script>
+  <script defer src="water-info.js?v=1.4.1"></script>
+  <script defer src="water-data.js?v=1.4.1"></script>
+  <script defer src="water-chart.js?v=1.4.1"></script>
+  <script defer src="water-view.js?v=1.6.0"></script>
+</head>
+<body>
+  <header><div class="top">
+    <a class="brand" href="./" data-page="havainnot"><img src="luoto.svg" width="40" height="40" alt="">Luoto</a>
+    <nav id="nav" aria-label="Päänavigointi">
+      <a href="./" data-page="havainnot"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M8 7a6 6 0 0 0 0 10M16 7a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Havainnot</a>
+      <a href="ennuste.html" data-page="ennuste" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 4 6-7"/></svg>Ennuste 48 h</a>
+      <a href="vedenlaatu.html" data-page="vedenlaatu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12zM9 15a3 3 0 0 0 3 3"/></svg>Vedenlaatu</a>
+      <a href="kartta.html" data-page="kartta"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>Kartta</a>
+      <a href="lataukset.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Lataukset</a>
+    </nav>
+    <div id="actions"></div>
+  </div></header>
+  <div class="layout">
+    <aside id="rail" aria-label="Sääasemat"></aside>
+    <main data-view="ennuste">
+      <div id="alerts" role="status"></div>
+      <section id="main"><h1>Tuuli- ja aaltoennuste 48 tunniksi</h1></section>
+      <noscript><p>Ota JavaScript käyttöön nähdäksesi ajantasaiset mittaukset, ennusteet ja kartan.</p></noscript>
+      <section id="guide" class="guide"><h2>Miten luen 48 tunnin merisääennustetta?</h2>
+      <p>Valitse tunti kuvaajasta ja vertaa keskituulta puuskiin. Tuulen ja aaltojen suunta kertoo, mistä ne tulevat. Jaksonaika kertoo sekunteina, kuinka pitkä aika aaltojen välillä keskimäärin kuluu.</p>
+      <p>Aaltoennusteen pisteen voi vaihtaa lähistön poijun kohdalle. Tuuliennuste pysyy valitulla sääasemalla. Näin voit verrata esimerkiksi Hangon edustan aallokkoa eri kohdissa samalle tunnille.</p>
+      <p>Vertaa ennustetta <a href="./" data-page="havainnot">viimeisimpiin mittauksiin</a> ja tarkista <a href="kartta.html" data-page="kartta">poijun paikka kartalta</a>.</p></section>
+      <aside class="provider panel" aria-label="Palvelun tarjoaja">
+        <img src="mirus-electrum.svg?v=2" width="56" height="56" alt="">
+        <div>
+          <p>Palvelun tarjoaa <strong>Mirus Electrum Oy</strong></p>
+          <p>Teemme sähkölaitteistojen lakisääteisiä varmennus- ja määräaikaistarkastuksia sekä mittauksia. Tarjoamme myös <span>SFS 6002 -verkkokoulutuksen</span> sähkötyöturvallisuudesta.</p>
+        </div>
+        <a href="https://mirus-electrum.fi/" target="_blank" rel="noopener noreferrer">mirus-electrum.fi <span aria-hidden="true">↗</span></a>
+      </aside>
+      <footer>
+        <span><a href="https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi" target="_blank" rel="noopener">Ilmatieteen laitos</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        <a href="https://www.ilmatieteenlaitos.fi/merisaa-ja-itameri" target="_blank" rel="noopener">Merisää ↗</a>
+        <a href="https://www.ilmatieteenlaitos.fi/varoitukset" target="_blank" rel="noopener">Varoitukset ↗</a>
+        <a href="lataukset.html">Luoto Sailfish OS -puhelimeen</a>
+        <button data-do="info">Tietoa Luodosta</button>
+      </footer>
+    </main>
+  </div>
+  <div id="veil" hidden></div>
+  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle" hidden></section>
+  <div id="toast" role="status"></div>
+</body></html>

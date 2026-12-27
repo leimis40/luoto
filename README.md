@@ -1,6 +1,6 @@
 # Luoto · Merisää
 
-[Avaa Luoto](https://leimis40.github.io/luoto/)
+[Avaa Luoto](https://luoto.pro/)
 
 Suomen rannikon merisää puhelimelle ja tietokoneelle. Sivu perustuu Luodon Sailfish OS -sovellukseen.
 
@@ -12,7 +12,7 @@ Suomen rannikon merisää puhelimelle ja tietokoneelle. Sivu perustuu Luodon Sai
 
 Luoto merkitsee pintaveden nopean viilenemisen, jos saman poijun lämpötila laskee vähintään 2 °C kuudessa tunnissa tai 3 °C vuorokaudessa kahdessa peräkkäisessä vertailussa. Yli 90 minuutin mittauskatko katkaisee vertailun. Yli kolme tuntia vanha mittaus ei tuota ajankohtaista ilmoitusta. Kyseessä on Luodon oma suuntaa antava arvio. Jäähtyminen ei yksin vahvista [kumpuamista](https://www.ilmatieteenlaitos.fi/kumpuaminen).
 
-## [Sää ja 48 tunnin ennuste](https://leimis40.github.io/luoto/#ennuste)
+## [Sää ja 48 tunnin ennuste](https://luoto.pro/ennuste.html)
 
 Havainnot-välilehdellä meriveden lukemien alla näkyvät aseman mittaamat säätiedot ja seuraavan tasatunnin ennuste. Asemaluettelon kuvake kertoo enintään 30 minuuttia vanhasta havainnosta. **Enn.** tarkoittaa, että kuvake perustuu seuraavan tasatunnin ennusteeseen. Kaikki asemat eivät mittaa pilvisyyttä, sadetta tai näkyvyyttä.
 
@@ -20,7 +20,7 @@ Havainnot-välilehdellä meriveden lukemien alla näkyvät aseman mittaamat sä�
 - Ennuste-välilehdellä sama tuntivalinta ohjaa tuuli-, aallokko- ja säätietoja. Valitse **Tuntiennuste → Sää**, kun haluat selata lämpötilaa, pilvisyyttä, sadetta, ukkosta ja sumua tunti tunnilta. Sääennuste pysyy sääasemalla myös silloin, kun vaihdat aaltoennusteen poijua.
 - Pilvisyys kertoo pilvien peittämän osuuden taivaasta. Sateen ja ukkosen prosentit ovat todennäköisyyksiä. Millimetrit kertovat ennustehetkeä edeltävän tunnin sademäärän. [Sateen todennäköisyys voi olla suuri myös silloin, kun ennusteessa on 0 mm sadetta.](https://www.ilmatieteenlaitos.fi/saaennustekysymyksia)
 
-## [Pintavesikartta](https://leimis40.github.io/luoto/#kartta)
+## [Pintavesikartta](https://luoto.pro/kartta.html)
 
 Kartta avautuu suoraan pintalämpötiloihin. Luvut ovat poijujen mittauksia. Valitse lämpötila nähdäksesi aseman, mittausajan ja lämpötilan muutoksen 6 ja 24 tunnissa. Valkoinen reunus osoittaa valitun poijun.
 
@@ -28,7 +28,7 @@ Kartta avautuu suoraan pintalämpötiloihin. Luvut ovat poijujen mittauksia. Val
 - Vinonuoli ja katkoviiva osoittavat aiemman nopean laskun viimeisten 72 tunnin aikana.
 - Kello ja harmaa lukema tarkoittavat yli kolme tuntia vanhaa mittausta. Ontto piste tarkoittaa, ettei poijulta ole viikon ajalta pintalämpötilaa.
 
-## [Vedenlaatu ja virtaukset](https://leimis40.github.io/luoto/#vedenlaatu)
+## [Vedenlaatu ja virtaukset](https://luoto.pro/vedenlaatu.html)
 
 Versio 1.4.1 tuo selaimeen Sailfish-sovelluksen vedenlaatutiedot ja 60 asteikkoviivan tuulikompassin. Valitse ensin sääasema ja sitten lähialueen näytepiste. Mukana on 132 SYKEn merinäytepistettä. Pisteiden valikoima on koottu 26.12.2026 ja pysyy samana aineiston päivittyessä.
 
@@ -38,6 +38,12 @@ Versio 1.4.1 tuo selaimeen Sailfish-sovelluksen vedenlaatutiedot ja 60 asteikkov
 - **Virtaukset** näyttää veden lämpötilan ja virtaukset kuudella mallitasolla 48 tunnin päähän. Nuoli osoittaa veden kulkusuunnan. **Pitoisuudet** näyttää kolmen päivän malliarviot suolaisuudesta, hapesta ja klorofylli-a:sta.
 - **Kuvaajat** esittää mittaukset vihreällä, menneiden päivien malliarvot sinisellä ja ennusteen oranssilla. Jos selain on tallentanut ennusteen ennen kohdepäivää, se näkyy jälkikäteen violetilla. Sameudelle näytetään mittaukset ja saatavilla olevat satelliittiarviot. FNU-ennustetta ei ole käytössä.
 - Valitse päivä kuvaajasta koskettamalla, hiirellä tai nuolinäppäimillä. Näytepäivät ovat tasavälein, vaikka väliä voi olla kuukausia. Lähintä mallitasoa käytetään enintään 3,5 metrin päässä näytteen keskisyvyydestä. Mittauksen ja mallin ajankohta ja sijainti voivat erota. Tarkista myös tietopainikkeet.
+
+## Sivujen päivittäminen
+
+Etusivun, ennusteen, vedenlaadun ja kartan yhteinen HTML-runko on tiedostossa `index.html`. Tiedostossa `pages.js` ovat sivukohtaiset otsikot, kuvaukset ja ohjetekstit. Lataussivun leipäteksti on tiedostossa `lataukset.html`.
+
+Kun muokkaat näitä tai asemaluetteloa, aja projektin juuressa `node build-pages.cjs`. Komento päivittää sivujen hakutiedot, etusivun staattisen asemaluettelon, kolme muuta säänäkymää sekä sivukartan. Komento `node build-pages.cjs --check` tarkistaa, että tiedostot ovat ajan tasalla. Tallenna myös luodut HTML-tiedostot ja `sitemap.xml` GitHubiin. Palvelimella ei tarvita Node.js:ää.
 
 ## Tekniikka ja tietosuoja
 

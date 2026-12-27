@@ -33,8 +33,30 @@ function icon(key,size=20) {return '<svg class="icon" aria-hidden="true" width="
 const types={site:"Sääasema",water:"Pintavesi",wave:"Aallokko",level:"Vedenkorkeus"};
 const allPoints=[...catalog.sites,...catalog.buoys,...catalog.gauges];
 const lookup=id=>allPoints.find(s=>s.id===id);
-const pages={"havainnot":["radar","Havainnot"],"ennuste":["chart","Ennuste 48 h"],"vedenlaatu":["water","Vedenlaatu"],"kartta":["map","Kartta"]};
-const currentPage=()=>Object.hasOwnProperty.call(pages,location.hash.slice(1))?location.hash.slice(1):"havainnot";
+const {pages}=LuotoPages;
+const views=Object.keys(pages).filter(k=>pages[k].guide);
+function currentPage(){
+  const hash=location.hash.slice(1);
+  if(views.includes(hash))return hash; // Bookmarks made before the standalone HTML pages.
+  return views.find(k=>pages[k].path===location.pathname.split("/").pop())||"havainnot";
+}
+function setPageInfo(){
+  const main=$("main"), section=pages[page];
+  if(main.dataset.view!==page){
+    const meta=LuotoPages.meta(page);
+    main.dataset.view=page;
+    document.title=meta.title;
+    $('link[rel="canonical"]').href=meta.url;
+    $('meta[name="description"]').content=meta.description;
+    for(const key of ["title","description","url"])$('meta[property="og:'+key+'"]').content=meta[key];
+    $('script[type="application/ld+json"]').textContent=meta.json;
+    $("#guide").innerHTML=section.guide;
+  }
+  for(const link of $$("#nav a")){
+    if(link.dataset.page===page)link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+}
 const buoyRadius=120;
 let site=catalog.sites.find(s=>s.id===Marine.load("site","100996"))||catalog.sites[0];
 let waveSource=getWaveSource(site);
@@ -115,7 +137,7 @@ function closeDialog(){
   if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});
 }
 function info(){
-  return '<div class="about"><h3>Luoto 1.5.2 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p><p>Asemakohtaiset maisemat ovat kuvituksia. Kuvissa näkyvä sää ja vuorokaudenaika eivät kerro havaintohetken oloista.</p>'+
+  return '<div class="about"><h3>Luoto 1.6.0 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p><p>Asemakohtaiset maisemat ovat kuvituksia. Kuvissa näkyvä sää ja vuorokaudenaika eivät kerro havaintohetken oloista.</p>'+
     '<h3>Havaintojen tulkinta</h3><p>Ajat ovat Suomen aikaa. Luoto tarkistaa havainnot noin viiden minuutin ja ennusteet puolen tunnin välein sivun ollessa näkyvissä. Viiva merkitsee puuttuvaa tietoa. Kaikki poijut eivät ole käytössä talvella.</p>'+
     '<p>Automaattivalinta suosii lähintä enintään kolme tuntia vanhaa poijuhavaintoa '+buoyRadius+' km:n säteellä. Etäisyys on linnuntietä sääasemalta. Oranssi väri korostaa yli 30 km:n etäisyyttä tai vanhaa mittausta.</p>'+
     '<p>Ennuste-välilehdellä voit valita WAM-mallin aaltoennusteen aseman oletuspisteeseen tai aaltopoijun kohdalle '+buoyRadius+' km:n säteellä. Selain muistaa valinnan sääasemittain. Valinta ei muuta tuuliennustetta eikä havaintojen poijua.</p>'+
@@ -139,7 +161,7 @@ function compass(angle){
     '<g text-anchor="middle"><text x="92" y="96" font-size="31" font-weight="700" fill="#f3fbff">'+deg(angle)+'</text><text x="92" y="117" font-size="14" font-weight="600" fill="#6fe8d5">'+dir(angle)+'</text></g></svg>';
 }
 function heading(full=false){
-  return '<div class="siteHead"><div class="titleline"><button class="sitename" data-do="site" aria-label="Vaihda sääasemaa, '+site.name+'"><h1>'+site.name+'</h1>'+icon("down",21)+'</button>'+star(site)+'</div><div class="meta">'+icon("pin",15)+site.city+' · '+site.area+
+  return '<div class="siteHead"><div class="titleline"><h1><span class="srOnly">'+pages[page].heading+' – </span><button class="sitename" data-do="site" aria-label="Vaihda sääasemaa, '+site.name+'">'+site.name+icon("down",21)+'</button></h1>'+star(site)+'</div><div class="meta">'+icon("pin",15)+site.city+' · '+site.area+
     (full && view.obs[0]?'<span class="obsTime '+(now()-view.obs[0]>1800?"amber":"")+'">'+(now()-view.obs[0]>1800?"Vanha · "+date(view.obs[0]):"Havainto "+clock(view.obs[0]))+'</span>':"")+'</div></div>';
 }
 function hero(){
@@ -176,11 +198,6 @@ function monitor(){
 }
 function render(){
   view=getView();
-  document.title=site.name+" · "+pages[page][1]+" | Luoto";
-  for(const link of $$("#nav a")){
-    if(link.getAttribute("href")==="#"+page)link.setAttribute("aria-current","page");
-    else link.removeAttribute("aria-current");
-  }
   const busy=Marine.pending.size>0,errors=Marine.errors;
   const fail=[["recent","sääasemat"],["history:"+site.id,"säähistoria"],["wave","poijut"],["level","vedenkorkeus"]];
   if(page==="ennuste")fail.push(["wind:"+site.id,"tuuli- ja sääennuste"],["wam:"+waveSource.point.id,"aaltoennuste"]);
@@ -275,8 +292,19 @@ function toggleStar(id) {
     if(!dialog&&window.scrollY>100&&$("#rail").offsetWidth)window.scrollTo(0,0);
   }
 }
+function navigateTo(key){
+  if(!views.includes(key))return;
+  if(key!==page){
+    const path=pages[key].path;
+    try { history.pushState(null,"",path) }
+    catch(e){ location.assign(path);return }
+  }
+  changePage();
+}
 function changePage(){
-  page=currentPage();mapMode="water";zoom=0;
+  page=currentPage();
+  setPageInfo();
+  mapMode="water";zoom=0;
   loadForecast();
   closeDialog();render();window.scrollTo(0,0);
 }
@@ -289,7 +317,13 @@ document.addEventListener("change",e=>{
   render();
 });
 document.addEventListener("click",e=>{
-  if(e.target.closest(".wxPanel a"))forecastIndex=0;
+  const link=e.target.closest("a[data-page]");
+  if(link&&!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
+    e.preventDefault();
+    if(link.closest(".wxPanel"))forecastIndex=0;
+    navigateTo(link.dataset.page);
+    return;
+  }
   if(e.target.id==="veil"){closeDialog();return}
   const btn=e.target.closest("button");if(!btn)return;
   const d=btn.dataset,act=d.do;
@@ -310,8 +344,8 @@ document.addEventListener("click",e=>{
   }
   if(act==="maphistory"){
     metric="water";days=3;
-    location.hash="havainnot";
-    window.addEventListener("hashchange",()=>$("#history").scrollIntoView({block:"start"}),{once:true});
+    navigateTo("havainnot");
+    $("#history")?.scrollIntoView({block:"start"});
     return;
   }
   if(act==="temperature"){
@@ -331,10 +365,14 @@ document.addEventListener("keydown",e=>{
 });
 let resizeTimer;
 window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,100)});
-window.addEventListener("hashchange",changePage);
+// Both events can fire for a single Back action involving an old hash URL.
+function syncLocation(){if(page!==currentPage())changePage()}
+window.addEventListener("popstate",syncLocation);
+window.addEventListener("hashchange",syncLocation);
 window.addEventListener("online",()=>refresh());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&now()-fetchStart>=300)refresh()});
 window.addEventListener("DOMContentLoaded",()=>{
+  setPageInfo();
   $("#rail").innerHTML='<div class="bar"><h2>Sääasemat</h2><span class="count">40</span></div>'+searchBox("site");
   render();refresh();
   setInterval(()=>{if(!document.hidden){if(now()-fetchStart>=300)refresh();else if(page==="ennuste"||page==="kartta"&&mapMode==="water")update()}},60000);

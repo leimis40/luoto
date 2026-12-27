@@ -201,7 +201,7 @@ const WaterView = (function(){
     if(d.wolder!==undefined)load();
     if(d.wretry!==undefined)load(true);
   });
-  const shortcut=()=>`<a class="panel wShortcut" href="#vedenlaatu">${icon("water",23)}<b>Vedenlaatu ja virtaukset</b><span>Näkösyvyys, mittaukset ja ennusteet</span>${icon("right",19)}</a>`;
+  const shortcut=()=>`<a class="panel wShortcut" href="vedenlaatu.html" data-page="vedenlaatu">${icon("water",23)}<b>Vedenlaatu ja virtaukset</b><span>Näkösyvyys, mittaukset ja ennusteet</span>${icon("right",19)}</a>`;
   const about=()=>`<h3>Vedenlaatu ja virtaukset</h3><p>40 sääaseman lähelle on valittu 132 näytepistettä. <a href="https://rajapinnat.ymparisto.fi/api/vesla/2.0/">Vesinäytteet</a> ja <a href="https://www.syke.fi/fi/ymparistotieto/avoimet-rajapinnat/satelliittihavaintojen-rajapinnat">satelliittitulkinnat</a> tulevat Suomen ympäristökeskukselta (CC BY 4.0). Tarkista havaintopäivät. Ennusteet ovat Copernicus Marinen <a href="https://doi.org/10.48670/moi-00010">fysiikan</a> ja <a href="https://doi.org/10.48670/moi-00009">biogeokemian</a> malleista. Noin kahden kilometrin malliruutu ei kuvaa tarkasti paikallisia salmia.</p><p>Näytepiste, havainnot ja etukäteen haetut ennusteet tallennetaan tähän selaimeen. Mallien vuorokausi vaihtuu UTC-ajassa.</p>`;
   return {open,leave,refresh,resize,shortcut,about};
 })();

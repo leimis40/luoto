@@ -109,7 +109,7 @@ const Weather=(()=>{
     const next=Object.values(w).some(finite)?summary(w,'<small>Ennuste '+clock(hour)+'</small>'):
       '<span class="wxMissing">'+(Marine.pending.has("outlook")?"Haetaan sääennustetta…":"Tunnin sääennuste puuttuu")+'</span>';
     return '<section class="panel wxPanel" aria-label="Sää asemalla">'+lightning+observation+
-      '<a href="#ennuste">'+next+icon("right",16)+'</a></section>';
+      '<a href="ennuste.html" data-page="ennuste">'+next+icon("right",16)+'</a></section>';
   }
   function cells(w){
     const state=predicted(w);

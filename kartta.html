@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081b28">
+  <!-- page metadata -->
+  <title>Meriveden lämpötila ja kumpuaminen kartalla | Luoto</title>
+  <meta name="description" content="Katso Suomen rannikon pintaveden lämpötilat kartalta. Seuraa veden viilenemistä 6 ja 24 tunnin aikana ja löydä merkkejä mahdollisesta kumpuamisesta.">
+  <link rel="canonical" href="https://luoto.pro/kartta.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="Luoto">
+  <meta property="og:title" content="Meriveden lämpötila ja kumpuaminen kartalla | Luoto">
+  <meta property="og:description" content="Katso Suomen rannikon pintaveden lämpötilat kartalta. Seuraa veden viilenemistä 6 ja 24 tunnin aikana ja löydä merkkejä mahdollisesta kumpuamisesta.">
+  <meta property="og:url" content="https://luoto.pro/kartta.html">
+  <meta property="og:image" content="https://luoto.pro/luoto-merisaa.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Luoto ja Harmajan majakka auringonlaskussa">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luoto.pro/#website","url":"https://luoto.pro/","name":"Luoto","alternateName":"Luoto.pro","inLanguage":"fi","publisher":{"@type":"Organization","name":"Mirus Electrum Oy","url":"https://mirus-electrum.fi/"}},{"@type":"WebPage","@id":"https://luoto.pro/kartta.html#webpage","url":"https://luoto.pro/kartta.html","name":"Meriveden lämpötila ja kumpuaminen kartalla | Luoto","description":"Katso Suomen rannikon pintaveden lämpötilat kartalta. Seuraa veden viilenemistä 6 ja 24 tunnin aikana ja löydä merkkejä mahdollisesta kumpuamisesta.","inLanguage":"fi","isPartOf":{"@id":"https://luoto.pro/#website"}}]}</script>
+  <!-- end metadata -->
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1.6.0">
+  <link rel="stylesheet" href="water.css?v=1.4.1">
+  <script defer src="stations.js?v=1.0"></script>
+  <script defer src="marine.js?v=1.5.0"></script>
+  <script defer src="pages.js?v=1.6.0"></script>
+  <script defer src="app.js?v=1.6.0"></script>
+  <script defer src="weather.js?v=1.6.0"></script>
+  <script defer src="charts.js?v=1.5.0"></script>
+  <script defer src="map.js?v=1.4.1"></script>
+  <script defer src="water-sites.js?v=1.4.1"></script>
+  <script defer src="water-info.js?v=1.4.1"></script>
+  <script defer src="water-data.js?v=1.4.1"></script>
+  <script defer src="water-chart.js?v=1.4.1"></script>
+  <script defer src="water-view.js?v=1.6.0"></script>
+</head>
+<body>
+  <header><div class="top">
+    <a class="brand" href="./" data-page="havainnot"><img src="luoto.svg" width="40" height="40" alt="">Luoto</a>
+    <nav id="nav" aria-label="Päänavigointi">
+      <a href="./" data-page="havainnot"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M8 7a6 6 0 0 0 0 10M16 7a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Havainnot</a>
+      <a href="ennuste.html" data-page="ennuste"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 4 6-7"/></svg>Ennuste 48 h</a>
+      <a href="vedenlaatu.html" data-page="vedenlaatu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12zM9 15a3 3 0 0 0 3 3"/></svg>Vedenlaatu</a>
+      <a href="kartta.html" data-page="kartta" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>Kartta</a>
+      <a href="lataukset.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Lataukset</a>
+    </nav>
+    <div id="actions"></div>
+  </div></header>
+  <div class="layout">
+    <aside id="rail" aria-label="Sääasemat"></aside>
+    <main data-view="kartta">
+      <div id="alerts" role="status"></div>
+      <section id="main"><h1>Meriveden lämpötila kartalla</h1></section>
+      <noscript><p>Ota JavaScript käyttöön nähdäksesi ajantasaiset mittaukset, ennusteet ja kartan.</p></noscript>
+      <section id="guide" class="guide"><h2>Mistä tunnistaa mahdollisen kumpuamisen?</h2>
+      <p>Tuuli voi siirtää lämmintä pintavettä pois rannikolta, jolloin syvemmältä nousee kylmempää vettä. Valitse kartalta poiju ja avaa lämpökäyrä nähdäksesi, milloin vesi viileni.</p>
+      <p>Luoto merkitsee mahdollisen kumpuamisen oranssilla alanuolella, kun saman poijun lämpötila laskee vähintään 2 °C kuudessa tunnissa tai 3 °C vuorokaudessa kahdessa peräkkäisessä vertailussa. Nopea viileneminen voi johtua myös muista syistä.</p>
+      <p>Harmaa lukema on yli kolme tuntia vanha. Vertaa pintavettä <a href="vedenlaatu.html" data-page="vedenlaatu">lämpötilaan ja virtauksiin eri syvyyksillä</a> tai tarkista <a href="./" data-page="havainnot">sääaseman tuulihistoria</a>.</p></section>
+      <aside class="provider panel" aria-label="Palvelun tarjoaja">
+        <img src="mirus-electrum.svg?v=2" width="56" height="56" alt="">
+        <div>
+          <p>Palvelun tarjoaa <strong>Mirus Electrum Oy</strong></p>
+          <p>Teemme sähkölaitteistojen lakisääteisiä varmennus- ja määräaikaistarkastuksia sekä mittauksia. Tarjoamme myös <span>SFS 6002 -verkkokoulutuksen</span> sähkötyöturvallisuudesta.</p>
+        </div>
+        <a href="https://mirus-electrum.fi/" target="_blank" rel="noopener noreferrer">mirus-electrum.fi <span aria-hidden="true">↗</span></a>
+      </aside>
+      <footer>
+        <span><a href="https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi" target="_blank" rel="noopener">Ilmatieteen laitos</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.fi" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        <a href="https://www.ilmatieteenlaitos.fi/merisaa-ja-itameri" target="_blank" rel="noopener">Merisää ↗</a>
+        <a href="https://www.ilmatieteenlaitos.fi/varoitukset" target="_blank" rel="noopener">Varoitukset ↗</a>
+        <a href="lataukset.html">Luoto Sailfish OS -puhelimeen</a>
+        <button data-do="info">Tietoa Luodosta</button>
+      </footer>
+    </main>
+  </div>
+  <div id="veil" hidden></div>
+  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle" hidden></section>
+  <div id="toast" role="status"></div>
+</body></html>
