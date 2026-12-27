@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081b28">
+  <meta name="description" content="Lataa Luoto 1.5.1 Sailfish OS -puhelimeen. Suomen rannikon merisää, pintaveden lämpötila ja vedenlaatu. RPM-paketti sekä asennus- ja päivitysohjeet.">
+  <title>Lataukset · Luoto Sailfish OS:lle</title>
+  <link rel="icon" href="luoto.svg" type="image/svg+xml">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1.5.2">
+</head>
+<body>
+  <header><div class="top">
+    <a class="brand" href="./#havainnot"><img src="luoto.svg" width="40" height="40" alt="">Luoto</a>
+    <nav id="nav" aria-label="Päänavigointi">
+      <a href="./#havainnot"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M8 7a6 6 0 0 0 0 10M16 7a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Havainnot</a>
+      <a href="./#ennuste"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 4 6-7"/></svg>Ennuste 48 h</a>
+      <a href="./#vedenlaatu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12zM9 15a3 3 0 0 0 3 3"/></svg>Vedenlaatu</a>
+      <a href="./#kartta"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>Kartta</a>
+      <a href="lataukset.html" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Lataukset</a>
+    </nav>
+    <a class="guideLink" href="#asennus">Asennusohje ↓</a>
+  </div></header>
+  <main class="layout downloads">
+    <section class="panel appIntro" aria-labelledby="appTitle">
+      <div class="appCopy">
+        <p class="edition">Sailfish OS <span>·</span> Versio 1.5.1</p>
+        <h1 id="appTitle">Luoto puhelimeen</h1>
+        <p>Seuraa rannikon tuulta, aaltoja ja pintaveden lämpötilaa. Tarkista mahdollinen kumpuaminen kartalta ja katso seuraavan 48 tunnin ennuste.</p>
+        <div class="downloadLinks">
+          <a class="rpmLink" href="harbour-luoto-1.5.1-1.noarch.rpm" download><svg class="icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Lataa RPM <span>6,7 Mt</span></a>
+          <a class="previewLink" href="luoto-sailfish-1.5.1.png" target="_blank" rel="noopener">Katso sovelluskuvat <svg class="icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <p class="trustNote">Paketti on allekirjoittamaton. Asenna se vain, jos luotat lähteeseen.</p>
+      </div>
+      <div class="appPreview" aria-hidden="true"><img src="luoto-sailfish-1.5.1.png" alt=""></div>
+    </section>
+    <div class="installGrid">
+      <section id="asennus" class="panel installGuide">
+        <h2>Asennus Sailfish OS -puhelimeen</h2>
+        <ol>
+          <li><h3>Lataa asennuspaketti</h3>
+            <p>Avaa tämä sivu puhelimen selaimessa ja napauta <strong>Lataa RPM</strong>. Odota, että lataus valmistuu.</p></li>
+          <li><h3>Salli asennus tilapäisesti</h3>
+            <p>Etsi puhelimen asetuksista <strong>epäluotettavien ohjelmistojen asennus</strong> ja salli se tilapäisesti. Puhelin voi pyytää suojakoodia.</p></li>
+          <li><h3>Asenna Luoto</h3>
+            <p>Avaa <strong>Asetukset → Siirrot</strong>. Napauta tiedostoa <strong>harbour-luoto-1.5.1-1.noarch.rpm</strong> ja hyväksy asennus.</p></li>
+          <li><h3>Palauta asetus ja avaa sovellus</h3>
+            <p>Jos sallit asennuksen kohdassa 2, poista lupa asennuksen jälkeen. Avaa <strong>Luoto</strong> sovellusvalikosta ja salli verkkoyhteys.</p></li>
+        </ol>
+        <a class="docLink" href="https://docs.sailfishos.org/Support/Help_Articles/System_Monitor/" target="_blank" rel="noopener">Sailfish OS:n asennusohje englanniksi ↗</a>
+      </section>
+      <aside class="panel installHelp" aria-label="Päivitys ja lisäohjeet">
+        <h2>Onko Luoto jo asennettu?</h2>
+        <p>Sulje Luoto ja asenna uusi paketti vanhan version päälle samoilla ohjeilla. Suosikit ja asetukset säilyvät, kun päivität versiosta 1.4.1.</p>
+        <details>
+          <summary>Latasin paketin tietokoneelle</summary>
+          <p>Siirrä RPM-tiedosto USB-kaapelilla puhelimen <strong>Lataukset</strong>-kansioon. Tee kohta 2. Avaa paketti tiedostonhallinnassa, hyväksy asennus ja jatka kohdasta 4.</p>
+          <a class="docLink" href="https://docs.sailfishos.org/Support/Help_Articles/Moving_Files_between_PC_and_Sailfish_Device/" target="_blank" rel="noopener">Sailfish OS:n tiedostonsiirto-ohje ↗</a>
+        </details>
+        <details>
+          <summary>Tarvitsenko tunnukset?</summary>
+          <p>Merisää toimii verkkoyhteydellä ilman kirjautumista tai API-avainta. Valitse asema napauttamalla sen nimeä. Selain ja sovellus tallentavat suosikit erikseen.</p>
+        </details>
+        <details>
+          <summary>Asennus ei onnistu</summary>
+          <p>Tarkista, että puhelimessa on Sailfish OS, lataus on valmis ja verkkoyhteys toimii. Jos asennus ilmoittaa puuttuvasta paketista, tarkista Sailfishin ohjelmistolähteet.</p>
+          <p>Voit myös käyttää <a href="./#havainnot">Luotoa selaimessa</a>.</p>
+        </details>
+        <details>
+          <summary>Paketin tiedot ja tarkistussumma</summary>
+          <p>Luoto 1.5.1-1 · noarch · 6 713 200 tavua</p>
+          <p>Asennus edellyttää järjestelmäpaketteja <code>libsailfishapp-launcher</code> ja <code>pyotherside-qml-plugin-python3-qt5</code>.</p>
+          <p>SHA-256</p>
+          <code>96929dd1f1821693634738691bdae9c83fa2703063a672b58ef4d0de4b1ed2ea</code>
+        </details>
+      </aside>
+    </div>
+      <aside class="provider panel" aria-label="Palvelun tarjoaja">
+        <img src="mirus-electrum.svg?v=2" width="56" height="56" alt="">
+        <div>
+          <p>Palvelun tarjoaa <strong>Mirus Electrum Oy</strong></p>
+          <p>Teemme sähkölaitteistojen lakisääteisiä varmennus- ja määräaikaistarkastuksia sekä mittauksia. Tarjoamme myös <span>SFS 6002 -verkkokoulutuksen</span> sähkötyöturvallisuudesta.</p>
+        </div>
+        <a href="https://mirus-electrum.fi/" target="_blank" rel="noopener noreferrer">mirus-electrum.fi <span aria-hidden="true">↗</span></a>
+      </aside>
+    <footer><a href="./#havainnot">Merisää selaimessa</a><a href="./#kartta">Pintavesikartta</a></footer>
+  </main>
+</body>
+</html>

@@ -115,7 +115,7 @@ function closeDialog(){
   if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});
 }
 function info(){
-  return '<div class="about"><h3>Luoto 1.5.1 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p><p>Asemakohtaiset maisemat ovat kuvituksia. Kuvissa näkyvä sää ja vuorokaudenaika eivät kerro havaintohetken oloista.</p>'+
+  return '<div class="about"><h3>Luoto 1.5.2 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p><p>Asemakohtaiset maisemat ovat kuvituksia. Kuvissa näkyvä sää ja vuorokaudenaika eivät kerro havaintohetken oloista.</p>'+
     '<h3>Havaintojen tulkinta</h3><p>Ajat ovat Suomen aikaa. Luoto tarkistaa havainnot noin viiden minuutin ja ennusteet puolen tunnin välein sivun ollessa näkyvissä. Viiva merkitsee puuttuvaa tietoa. Kaikki poijut eivät ole käytössä talvella.</p>'+
     '<p>Automaattivalinta suosii lähintä enintään kolme tuntia vanhaa poijuhavaintoa '+buoyRadius+' km:n säteellä. Etäisyys on linnuntietä sääasemalta. Oranssi väri korostaa yli 30 km:n etäisyyttä tai vanhaa mittausta.</p>'+
     '<p>Ennuste-välilehdellä voit valita WAM-mallin aaltoennusteen aseman oletuspisteeseen tai aaltopoijun kohdalle '+buoyRadius+' km:n säteellä. Selain muistaa valinnan sääasemittain. Valinta ei muuta tuuliennustetta eikä havaintojen poijua.</p>'+
@@ -177,7 +177,10 @@ function monitor(){
 function render(){
   view=getView();
   document.title=site.name+" · "+pages[page][1]+" | Luoto";
-  $("#nav").innerHTML=Object.keys(pages).map(k=>'<a href="#'+k+'" '+(page===k?'aria-current="page"':'')+'>'+icon(pages[k][0])+pages[k][1]+'</a>').join("");
+  for(const link of $$("#nav a")){
+    if(link.getAttribute("href")==="#"+page)link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
   const busy=Marine.pending.size>0,errors=Marine.errors;
   const fail=[["recent","sääasemat"],["history:"+site.id,"säähistoria"],["wave","poijut"],["level","vedenkorkeus"]];
   if(page==="ennuste")fail.push(["wind:"+site.id,"tuuli- ja sääennuste"],["wam:"+waveSource.point.id,"aaltoennuste"]);

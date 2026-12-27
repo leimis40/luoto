@@ -8,11 +8,11 @@
   <title>Luoto · Merisää</title>
   <link rel="icon" href="luoto.svg" type="image/svg+xml">
   <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1.5.1-2">
+  <link rel="stylesheet" href="style.css?v=1.5.2">
   <link rel="stylesheet" href="water.css?v=1.4.1">
   <script defer src="stations.js?v=1.0"></script>
   <script defer src="marine.js?v=1.5.0"></script>
-  <script defer src="app.js?v=1.5.1"></script>
+  <script defer src="app.js?v=1.5.2"></script>
   <script defer src="weather.js?v=1.5.0"></script>
   <script defer src="charts.js?v=1.5.0"></script>
   <script defer src="map.js?v=1.4.1"></script>
@@ -25,7 +25,13 @@
 <body>
   <header><div class="top">
     <a class="brand" href="#havainnot"><img src="luoto.svg" width="40" height="40" alt="">Luoto</a>
-    <nav id="nav" aria-label="Päänavigointi"></nav>
+    <nav id="nav" aria-label="Päänavigointi">
+      <a href="#havainnot"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M8 7a6 6 0 0 0 0 10M16 7a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Havainnot</a>
+      <a href="#ennuste"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 3v17h18M6 14l5-6 4 4 6-7"/></svg>Ennuste 48 h</a>
+      <a href="#vedenlaatu"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12zM9 15a3 3 0 0 0 3 3"/></svg>Vedenlaatu</a>
+      <a href="#kartta"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>Kartta</a>
+      <a href="lataukset.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Lataukset</a>
+    </nav>
     <div id="actions"></div>
   </div></header>
   <div class="layout">

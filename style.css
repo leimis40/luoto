@@ -494,3 +494,92 @@ footer button:hover,footer a:hover{color:var(--mint)}
   .wxForecast dl{gap:4px}
   .wxTable th,.wxTable td{font-size:10.5px;padding-inline:1px}
 }
+
+/* Viisi välilehteä myös puhelimen alavalikossa. */
+nav a{white-space:nowrap}
+@media(min-width:811px) and (max-width:1070px){
+  nav{gap:16px}
+  nav a{gap:6px;font-size:14px}
+  .status{display:none}
+}
+@media(min-width:811px) and (max-width:925px){
+  nav .icon{display:none}
+  nav{gap:18px}
+}
+@media(max-width:810px){
+  nav a{font-size:clamp(10px,2.85vw,12.5px);min-width:0}
+  nav a[aria-current]:after{left:50%;transform:translateX(-50%);width:min(55px,85%)}
+}
+@media(max-width:405px){
+  nav a:nth-child(2){flex:1.16}
+  nav a:nth-child(4){flex:.76}
+}
+
+/* Luodon Sailfish OS -asennuspaketti */
+.guideLink,.docLink,.previewLink{font-weight:600;text-decoration:none}
+.guideLink{font-size:14px;padding-block:12px}
+.downloads{display:block;max-width:1210px}
+.appIntro{position:relative;overflow:hidden;isolation:isolate;background:#0d2b3c}
+.appIntro:before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#0d2a3c 3%,#0b2638f5 33%,#0b2739c9 49%,#0b273922 79%),
+             linear-gradient(0deg,#071d2aac,transparent 58%),url("maisemat/100996.webp") center center/cover no-repeat}
+.appCopy{padding:clamp(28px,4vw,48px);max-width:64%;line-height:1.55}
+.appCopy .edition{color:var(--mint);font-size:15px;letter-spacing:.015em;font-weight:650}
+.edition span{margin-inline:4px}
+.appCopy h1{margin:8px 0 14px;font-size:clamp(32px,4.2vw,52px)}
+.appCopy>p{max-width:470px;color:#d4e4ee;font-size:16px}
+.downloadLinks,.rpmLink,.previewLink{display:flex;align-items:center}
+.downloadLinks{gap:9px 24px;flex-wrap:wrap;margin:25px 0 13px}
+.rpmLink{gap:10px;padding:14px 20px;background:var(--mint);color:#082631;text-decoration:none;border-radius:12px;font-size:17px;font-weight:750}
+.rpmLink span{border-left:1px solid #08263145;padding-left:12px;margin-left:4px;font-size:14px;font-weight:600}
+.rpmLink:hover,.rpmLink:focus-visible{background:#9df6e4;color:#082631;outline-offset:3px}
+.previewLink{gap:5px;color:#e3f7fa;padding-block:10px;font-size:14px}
+.appCopy .trustNote{font-size:13px;color:#b8d0de}
+.appPreview{position:absolute;top:10%;right:9%;width:23%;max-width:250px;overflow:hidden;
+  border:7px solid #04141f;border-radius:30px;box-shadow:0 0 0 1px #98b3bf99,0 16px 30px 6px #04101980}
+.appPreview img{width:305.15%;display:block}
+.installGrid{display:grid;grid-template-columns:1.42fr 1fr;gap:var(--gap);margin-top:var(--gap);align-items:start}
+.installGrid .panel{padding:clamp(20px,2.5vw,32px);line-height:1.55;color:#bed3e0;overflow-wrap:anywhere;min-width:0;scroll-margin-top:12px}
+.installGrid h2,.installGrid h3,.installGrid strong{color:var(--white)}
+.installGrid h2{line-height:1.25;margin-bottom:14px}
+.installGrid h3{font-size:16px;line-height:1.4;margin-bottom:4px}
+.installGuide ol{padding:0;margin:22px 0 17px;list-style:none;counter-reset:step}
+.installGuide li{position:relative;padding-left:46px;counter-increment:step}
+.installGuide li+li{margin-top:19px}
+.installGuide li:before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;
+  width:32px;height:32px;border-radius:50%;background:#133d47;color:var(--mint);font-size:16px;font-weight:700}
+.docLink{display:inline-block;font-size:14px;padding-block:6px}
+.installHelp>p{margin-bottom:20px}
+.installHelp details{border-top:1px solid #2b4657}
+.installHelp summary{cursor:pointer;list-style:none;color:var(--white);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}
+.installHelp summary::-webkit-details-marker{display:none}
+.installHelp summary:after{content:"+";font-size:23px;font-weight:400;color:var(--mint);line-height:1}
+.installHelp details[open] summary:after{content:"−"}
+.installHelp details[open]{padding-bottom:15px}
+.installHelp details p+p{margin-top:10px}
+.installHelp code{overflow-wrap:anywhere;color:#d1e6f4;font-size:13px}
+.installHelp details>code{display:block;margin-top:6px;user-select:all;word-break:break-all}
+@media(max-width:850px){
+  .installGrid{grid-template-columns:1fr}
+  .appPreview{right:6%;width:26%}
+  .appCopy{max-width:68%}
+  .downloadLinks{column-gap:15px}
+}
+@media(max-width:700px){
+  .appPreview{display:none}
+  .appCopy{max-width:none;padding:26px 20px 21px}
+  .appIntro:before{background:linear-gradient(90deg,#091f30f5,#0a2133bf 56%,#0a213347),
+    linear-gradient(0deg,#071d2af0,transparent 98%),url("maisemat/100996.webp") 46% center/cover no-repeat}
+  .appCopy>p{font-size:15px}
+  .downloadLinks{margin:21px 0 8px;gap:5px 15px}
+  .appCopy .trustNote{font-size:12.5px}
+  .installGrid .panel{padding:20px}
+  .installGuide li{padding-left:37px}
+  .installGuide li:before{width:27px;height:27px;font-size:14px}
+}
+@media(max-width:490px){
+  .rpmLink{width:100%;justify-content:center}
+  .previewLink{margin:auto}
+  .downloads h2{font-size:20px}
+  .installGrid .panel{padding:20px 16px;font-size:14px}
+}
