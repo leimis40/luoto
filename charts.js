@@ -79,7 +79,7 @@ function graph(id,rows,cols,color,unit,start,end,options={}){
   }
   const count=compact?4:8;
   for(let i=0;i<=count;i++){
-    const t=start+(end-start)*i/count;
+    const t=options.fc?data[Math.round((data.length-1)*i/count)][0]:start+(end-start)*i/count;
     let label=end-start<=24*H?clock(t):end-start>72*H?day(t):i===0||i===count||i%2===0?day(t)+" "+clock(t):clock(t);
     if(compact&&end-start>24*H)label=end-start>48*H?day(t):i===0||i===count?day(t):clock(t);
     out+='<text x="'+X(t)+'" y="'+(h-7)+'" text-anchor="'+(i===0?"start":i===count?"end":"middle")+'">'+label+'</text>';
@@ -137,21 +137,47 @@ function drawHistory(){
     event:key==="water"?view.analysis.event||view.analysis.recent:null,
     read:r=>{$("#readout").innerHTML=date(r[0])+" &nbsp; "+cols.map((c,j)=>'<b style="color:'+(j?orange:color)+'">'+(unit==="°"?dir(r[c])+" "+deg(r[c]):val(r[c],unit))+'</b>').join(" · ")}});
 }
-let tabular,graphs=[];
+let tabular,graphs=[],hourlyMode="sea";
+function wavePicker(){
+  const {buoys,point}=waveSource;
+  if(!buoys.length)return '<span class="noBuoys">Ei aaltopoijuja '+buoyRadius+' km:n säteellä</span>';
+  return '<label class="wavePicker">Aaltoennusteen piste<select id="wavePoint">'+
+    '<option value="'+site.id+'">Aseman oletuspiste</option>'+
+    '<optgroup label="Aaltopoijut '+buoyRadius+' km:n säteellä">'+
+    buoys.map(b=>'<option value="'+b.id+'"'+(point.id===b.id?' selected':'')+'>'+b.name+' · '+km(b.km)+'</option>').join("")+
+    '</optgroup></select></label>';
+}
+function hourlyTable(){
+  const weather=hourlyMode==="weather";
+  const headers=weather?["Klo","Sää","°C","Pilvet","Sade","Ukkonen","Sumu"]:["Klo","Tuuli","Puuska","Suunta","Hs","Suunta","Jakso"];
+  const note=weather?"Pilvisyys sekä sateen ja ukkosen todennäköisyydet näkyvät prosentteina. Sademäärä on kellonaikaa edeltävän tunnin kertymä.":
+    "Tuuli ja puuska metreinä sekunnissa, merkitsevä aallonkorkeus (Hs) metreinä ja keskimääräinen jakso sekunteina. Suunnat ovat tulosuuntia.";
+  let table="",prev="";
+  tabular.rows.forEach((r,i)=>{
+    if(day(r[0])!==prev){prev=day(r[0]);table+='<tr><th class="day" colspan="7">'+prev+'</th></tr>'}
+    const cells=weather?Weather.cells(r[7]):'<td>'+round(r[1])+'</td><td>'+round(r[2])+'</td><td>'+deg(r[3])+'</td><td>'+round(r[4])+'</td><td>'+deg(r[5])+'</td><td>'+round(r[6])+'</td>';
+    table+='<tr data-row="'+i+'"><td><button data-hour="'+i+'">'+clock(r[0])+'</button></td>'+cells+'</tr>';
+  });
+  return '<p class="note">'+note+'</p><div class="tablewrap"><table class="'+(weather?"wxTable":"seaTable")+'"><thead><tr>'+
+    headers.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+table+'</tbody></table></div>';
+}
+function showHourly(mode){
+  hourlyMode=mode;
+  $$("[data-forecast]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.forecast===mode));
+  $("#hourly").innerHTML=hourlyTable();
+  setHour(forecastIndex);
+}
 function forecastPanel(){
-  tabular=forecast(site);
+  tabular=forecast(site,now(),waveSource.point);
   const {rows,pos,km:dist,origin}=tabular;
   const counts=[1,4].map(c=>rows.filter(r=>finite(r[c])).length);
-  let table="",prev="";
-  rows.forEach((r,i)=>{
-    if(day(r[0])!==prev){prev=day(r[0]);table+='<tr><th class="day" colspan="7">'+prev+'</th></tr>'}
-    table+='<tr data-row="'+i+'"><td><button data-hour="'+i+'">'+clock(r[0])+'</button></td><td>'+round(r[1])+'</td><td>'+round(r[2])+'</td><td>'+deg(r[3])+'</td><td>'+round(r[4])+'</td><td>'+deg(r[5])+'</td><td>'+round(r[6])+'</td></tr>';
-  });
   return '<div class="panel chartcard" id="fc"><div class="bar"><h2>Ennuste 48 h</h2><div class="stepper"><button class="iconbtn" data-do="prev" aria-label="Edellinen tunti">'+icon("back",16)+'</button><output id="hour"></output><button class="iconbtn" data-do="next" aria-label="Seuraava tunti">'+icon("right",16)+'</button></div></div>'+
-    '<div class="values" id="values"></div><div class="chartHead"><span id="legend"><span style="--ink:'+mint+'">Tuuli (m/s)</span><span style="--ink:'+orange+'">Puuska</span></span></div><div class="plot" id="windplot"></div>'+
-    '<div class="chartHead"><span style="color:'+sky+'">Merkitsevä aallonkorkeus (m)</span></div><div class="plot" id="seaplot"></div>'+
-    '<p class="note">Tuuli '+counts[0]+'/48 h · FMI '+date(origin.wind)+'<br>Aallokko '+counts[1]+'/48 h · WAM '+date(origin.wam)+'<br>Tuuli sääaseman kohdalla. Aaltoennuste '+(dist?km(dist)+' asemalta':'samasta pisteestä')+' ('+round(pos[0],3)+'° N, '+round(pos[1],3)+'° E). Viiva merkitsee puuttuvaa ennustetta.</p></div>'+
-    '<div class="panel chartcard"><h2>Tuntiennuste</h2><p class="note">Tuuli ja puuska metreinä sekunnissa, merkitsevä aallonkorkeus (Hs) metreinä ja keskimääräinen jakso sekunteina. Suunnat ovat tulosuuntia.</p><div class="tablewrap"><table><thead><tr><th>Klo</th><th>Tuuli</th><th>Puuska</th><th>Suunta</th><th>Hs</th><th>Suunta</th><th>Jakso</th></tr></thead><tbody>'+table+'</tbody></table></div></div>';
+    '<div class="values" id="values"></div><div id="wxHour"></div><div class="chartHead"><span id="legend"><span style="--ink:'+mint+'">Tuuli (m/s)</span><span style="--ink:'+orange+'">Puuska</span></span></div><div class="plot" id="windplot"></div>'+
+    '<div class="chartHead"><span style="color:'+sky+'">Merkitsevä aallonkorkeus (m)</span>'+wavePicker()+'</div><div class="plot" id="seaplot"></div>'+
+    '<p class="note">Tuuli '+counts[0]+'/48 h · Sää '+rows.filter(r=>finite(r[7].symbol)).length+'/48 h · FMI '+date(origin.wind)+'<br>Aallokko '+counts[1]+'/48 h · WAM '+date(origin.wam)+'<br>Tuuli ja sää sääaseman kohdalla. Aaltoennuste '+(dist?km(dist)+' asemalta':'samasta pisteestä')+' ('+round(pos[0],3)+'° N, '+round(pos[1],3)+'° E). Viiva merkitsee puuttuvaa ennustetta.</p></div>'+
+    '<div class="panel chartcard"><div class="bar"><h2>Tuntiennuste</h2><div class="switch">'+
+    btn("forecast","sea","Merisää",hourlyMode==="sea")+btn("forecast","weather","Sää",hourlyMode==="weather")+
+    '</div></div><div id="hourly">'+hourlyTable()+'</div></div>';
 }
 function drawForecast(){
   if(!$("#fc"))return;
@@ -159,13 +185,18 @@ function drawForecast(){
   const plot=(id,cols,color,unit,label)=>graph(id,rows,cols,color,unit,rows[0][0],last(rows)[0],{zero:true,fc:true,gap:H,label});
   graphs=[plot("windplot",[1,2],mint,"m/s","Tuuliennuste"),plot("seaplot",[4],sky,"m","Aaltoennuste")];
   setHour(forecastIndex);
-  $$("tr[data-row]").forEach(r=>r.onclick=e=>{if(!e.target.closest("button")){setHour(+r.dataset.row);$("#fc").scrollIntoView()}});
+  $("#hourly").onclick=e=>{
+    const row=e.target.closest("tr[data-row]");
+    if(row&&!e.target.closest("button")){setHour(+row.dataset.row);$("#fc").scrollIntoView()}
+  };
 }
 function setHour(i){
   forecastIndex=Math.max(0,Math.min(47,i));
   const r=tabular.rows[forecastIndex];
+  const buoy=waveSource.point===site?"":'<small>'+waveSource.point.name+'</small>';
   $("#hour").textContent=date(r[0]);
-  $("#values").innerHTML='<div>Tuuli<b>'+val(r[1],"m/s")+'</b>'+deg(r[3])+' · '+dir(r[3])+'</div><div>Puuska<b>'+val(r[2],"m/s")+'</b></div><div>Aallokko<b>'+val(r[4],"m")+'</b>'+deg(r[5])+' · '+dir(r[5])+'</div><div>Jakso<b>'+val(r[6],"s")+'</b></div>';
+  $("#wxHour").innerHTML=Weather.summary(r[7]);
+  $("#values").innerHTML='<div>Tuuli<b>'+val(r[1],"m/s")+'</b>'+deg(r[3])+' · '+dir(r[3])+'</div><div>Puuska<b>'+val(r[2],"m/s")+'</b></div><div>Aallokko<b>'+val(r[4],"m")+'</b>'+deg(r[5])+' · '+dir(r[5])+buoy+'</div><div>Jakso<b>'+val(r[6],"s")+'</b></div>';
   for(const fn of graphs)if(fn)fn(forecastIndex);
   $$("tr[data-row]").forEach(r=>r.classList.toggle("selected",+r.dataset.row===forecastIndex));
   $('[data-do="prev"]').disabled=forecastIndex===0;$('[data-do="next"]').disabled=forecastIndex===47;

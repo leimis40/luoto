@@ -21,9 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Data and external services are separate from the software license.
-Ilmatieteen laitoksen avoin data: havaintoasemat, säähavainnot,
+Ilmatieteen laitoksen avoin data: havaintoasemat, sää- ja salamahavainnot,
 pintaveden lämpötila, aallokko- ja vedenkorkeushavainnot sekä
-tuulen ja aallokon ennusteet. CC BY 4.0.
+sään, tuulen ja aallokon ennusteet. CC BY 4.0.
 https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi
 https://creativecommons.org/licenses/by/4.0/
 The station catalog in stations.js was selected, shortened,
@@ -35,6 +35,8 @@ Map geometry in coast.js is adapted from Natural Earth
 translated and rounded from the Natural Earth populated places layer.
 https://www.naturalearthdata.com/
 DM Sans (dm-sans.woff2) is provided under the SIL Open Font License. See OFL.txt.
+The Mirus Electrum Oy logo (mirus-electrum.svg) is a separate brand asset
+adapted from the animated logo on https://mirus-electrum.fi/
 No aprs.fi data or credentials are distributed in this package.
 
 SYKE (Finnish Environment Institute), VESLA 2.0, CC BY 4.0 (2026-12-26).

@@ -142,9 +142,13 @@ main,#main{min-width:0}
 .stepper .iconbtn{background:#173747;color:var(--mint);min-width:33px;height:33px}
 .values>div{font-size:13px;color:var(--muted)}
 .values b{font-size:23px;font-weight:650;padding:3px 0;white-space:nowrap}
+.values small{display:block;color:var(--sky);margin-top:3px}
 .values>div:nth-child(2) b{color:var(--amber)}
 .values>div:nth-child(n+3) b{color:var(--sky)}
 #fc .plot{height:170px}
+.wavePicker,.noBuoys{color:var(--muted)}
+.wavePicker{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;max-width:100%}
+.wavePicker select{font:inherit;font-size:14px;max-width:100%;min-width:0;padding:9px 10px;background:#103243;color:var(--mint);border:1px solid #33586b;border-radius:10px;cursor:pointer}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin-top:16px;white-space:nowrap}
 th,td{padding:10px 7px;border-bottom:1px solid var(--border)}
@@ -288,6 +292,7 @@ footer button:hover,footer a:hover{color:var(--mint)}
   #history .tabs button{text-align:center;padding:9px 0}
   #legend{gap:9px}
   .chartHead{font-size:12px;margin:14px 0 3px;gap:8px}
+  .wavePicker,.wavePicker select{width:100%}
   .plot{height:185px}
   .plot text{font-size:10.5px}
   .caption{margin-top:12px;font-size:12px;flex-wrap:wrap;gap:3px}
@@ -414,4 +419,78 @@ footer button:hover,footer a:hover{color:var(--mint)}
 @media(max-width:680px){
   .notices{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px;margin-bottom:5px}
   .noticeLink{flex-shrink:0;gap:6px;font-size:12px;min-height:36px}
+}
+
+/* Säähavainnot ja tuntiennuste */
+.wxIcon{width:34px;height:34px;flex-shrink:0;vertical-align:middle}
+.pick .wxIcon{width:23px;height:23px;margin-left:auto;margin-right:4px}
+.pick .wxEstimate{flex-shrink:0;margin-left:auto;margin-right:4px;text-align:center}
+.pick .wxEstimate .wxIcon{margin:0}
+.pick .wxEstimate small{font-size:10px;margin:0;color:var(--sky)}
+.wxPanel{padding:0 19px;background:#0b2232}
+.wxObserved,.wxObserved>b,.wxPanel>a,.wxFlash,.wxTitle,.wxCondition{display:flex;align-items:center}
+.wxObserved,.wxFlash{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;font-weight:550}
+.wxObserved{color:var(--muted);gap:4px 20px;flex-wrap:wrap}
+.wxObserved b{color:#deecf5;gap:7px;white-space:nowrap}
+.wxObserved .wxIcon,.wxFlash .wxIcon{width:24px;height:24px}
+.wxFlash{gap:9px;color:var(--amber)}
+.wxPanel>a{padding:12px 0;gap:12px;text-decoration:none}
+.wxPanel>a:hover .wxTitle b{color:var(--mint)}
+.wxMissing{flex:1;font-size:13px;color:var(--muted)}
+#wxHour{border-block:1px solid var(--border);padding:11px 2px}
+.wxForecast{flex:1;display:grid;grid-template-columns:2fr 3fr;gap:12px;color:#dcebf4;font-size:14px}
+.wxTitle{gap:10px}
+.wxTitle small{display:block;color:var(--muted);margin-bottom:2px}
+.wxTitle b{color:var(--white);margin-right:5px}
+.wxForecast dl{display:grid;grid-template-columns:1fr 1.4fr 1fr .8fr;gap:8px;margin:0}
+.wxForecast dt,.wxForecast dd small{color:var(--muted);font-size:12px;font-weight:500}
+.wxForecast dd{margin:2px 0 0;font-weight:650;white-space:nowrap}
+.wxForecast dd small{margin-left:7px}
+.wxTable th:nth-child(2){text-align:left}
+.wxTable td:nth-child(2){color:var(--white)}
+.wxTable td:nth-child(6){color:#bda9ff}
+.wxTable small{color:var(--muted);display:inline-block;min-width:65px}
+.wxTable .wxIcon{width:25px;height:25px}
+.wxCondition{gap:9px}
+.wxTable td{padding-block:7px}
+.wxTable tr[data-row]:hover td{color:white}
+
+/* Palvelun tarjoaja */
+.provider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:var(--gap);padding:20px 24px;background:linear-gradient(110deg,#112f3e,#0b2132)}
+.provider p{font-size:14px;color:#c1d5e0;line-height:1.55;overflow-wrap:anywhere}
+.provider p:first-child{margin-bottom:3px}
+.provider p span{display:inline-block}
+.provider strong{color:var(--white);font-size:16px;white-space:nowrap}
+.provider a{padding:10px 0;text-decoration:none;font-size:14px;font-weight:650}
+.provider a span{margin-left:4px}
+@media(max-width:680px){
+  .wxPanel{padding-inline:13px}
+  .wxPanel>a{gap:6px}
+  .wxObserved{column-gap:13px;font-size:12px}
+  .wxForecast{grid-template-columns:minmax(0,1fr);gap:9px;font-size:13px}
+  .wxTitle small{display:inline-block;margin:0 10px 0 0}
+  .wxTitle .wxIcon{width:28px;height:28px}
+  .wxForecast dl{grid-template-columns:1fr 1.45fr 1fr .76fr;gap:6px}
+  .wxTable th,.wxTable td{padding-inline:3px}
+  .wxTable small{display:block;min-width:0;font-size:11px}
+  .wxTable th:nth-child(2){text-align:center}
+  .wxCondition{justify-content:center}
+  .wxCondition:has(svg) span{display:none}
+  .provider{grid-template-columns:42px minmax(0,1fr);gap:4px 11px;padding:15px 13px 10px}
+  .provider img{width:42px;height:42px}
+  .provider>div{display:contents}
+  .provider p+p{grid-column:1/-1}
+  .provider p,.provider a{font-size:13px}
+  .provider strong{display:block}
+  .provider a{grid-column:1/-1;padding:6px 0}
+}
+@media(max-width:450px){
+  .wxForecast dl{grid-template-columns:1.1fr 1fr 1fr .9fr}
+  .wxForecast dd small{display:block;margin-left:0}
+  .wxTable th,.wxTable td{font-size:11.5px;padding-inline:2px}
+}
+@media(max-width:370px){
+  .wxForecast dt,.wxForecast dd small{font-size:11px}
+  .wxForecast dl{gap:4px}
+  .wxTable th,.wxTable td{font-size:10.5px;padding-inline:1px}
 }

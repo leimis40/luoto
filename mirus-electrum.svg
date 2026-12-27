@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none">
+  <title>Mirus Electrum Oy</title>
+  <style>
+    .electron { fill: #c77b3f; }
+    @media (prefers-reduced-motion: no-preference) {
+      .atom { animation: float 6s ease-in-out infinite; }
+      .electron { animation: spin 8s linear infinite; transform-origin: 0 0; }
+      .second { animation-duration: 10s; animation-direction: reverse; }
+      .third { animation-duration: 9s; }
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes float { 50% { transform: translateY(-2px); } }
+  </style>
+  <g transform="translate(25 26)">
+    <g class="atom">
+      <circle r="3.5" fill="#edf1f4"/>
+      <g transform="rotate(18) scale(1 .72)">
+        <circle r="20.5" stroke="#9ba8b4"/>
+        <circle class="electron" cy="-20" r="2.5"/>
+      </g>
+      <g transform="rotate(78) scale(1 .72)">
+        <circle r="20.5" stroke="#9ba8b4"/>
+        <circle class="electron second" cx="20" r="2.5"/>
+      </g>
+      <g transform="rotate(138) scale(1 .72)">
+        <circle r="20.5" stroke="#9ba8b4"/>
+        <circle class="electron third" cy="20" r="2.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

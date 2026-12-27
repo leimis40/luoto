@@ -7,10 +7,18 @@ Suomen rannikon merisää puhelimelle ja tietokoneelle. Sivu perustuu Luodon Sai
 - Valitse sääasema luettelosta tai napauta aseman nimeä. Tähti siirtää aseman suosikkien kärkeen.
 - Avaa pintavesi, aallokko tai vedenkorkeus valitaksesi mittauspisteen. Kartalta näet pisteiden sijainnin ja etäisyyden sääasemasta.
 - Seuraa havaintoja viimeiseltä vuorokaudelta, kolmelta tai seitsemältä päivältä. Pyyhkäise kuvaajaa, vie hiiri sen päälle tai käytä nuolinäppäimiä.
-- Vertaa tuulen ja aallokon 48 tunnin ennustetta. Rannikon aallokkoennusteen piste voi sijaita sääasemasta erillään. Puuttuvat arvot näkyvät viivana.
+- Vertaa tuulen ja aallokon 48 tunnin ennustetta. Valitse **Aaltoennusteen piste** -valikosta aseman oletuspiste tai aaltopoiju enintään 120 km:n päässä. Esimerkiksi Harmajalla voit verrata Suomenlinnan ja Suomenlahden poijujen sijainneille laskettuja WAM-ennusteita. Selain muistaa valinnan sääasemittain. Tuuliennuste ja Havainnot-välilehden poijuvalinta pysyvät ennallaan. Puuttuvat arvot näkyvät viivana.
 - Avaa kumpuamisen seuranta nähdäksesi lämpötilamuutokset ja lähialueen tuulihistorian.
 
 Luoto merkitsee pintaveden nopean viilenemisen, jos saman poijun lämpötila laskee vähintään 2 °C kuudessa tunnissa tai 3 °C vuorokaudessa kahdessa peräkkäisessä vertailussa. Yli 90 minuutin mittauskatko katkaisee vertailun. Yli kolme tuntia vanha mittaus ei tuota ajankohtaista ilmoitusta. Kyseessä on Luodon oma suuntaa antava arvio. Jäähtyminen ei yksin vahvista [kumpuamista](https://www.ilmatieteenlaitos.fi/kumpuaminen).
+
+## [Sää ja 48 tunnin ennuste](https://leimis40.github.io/luoto/#ennuste)
+
+Havainnot-välilehdellä meriveden lukemien alla näkyvät aseman mittaamat säätiedot ja seuraavan tasatunnin ennuste. Asemaluettelon kuvake kertoo enintään 30 minuuttia vanhasta havainnosta. **Enn.** tarkoittaa, että kuvake perustuu seuraavan tasatunnin ennusteeseen. Kaikki asemat eivät mittaa pilvisyyttä, sadetta tai näkyvyyttä.
+
+- Aseman näkyvyys tarkoittaa näkyvyyttä ilmassa. Mitattu sateen voimakkuus on viimeisten 10 minuutin keskiarvo (mm/h). Luoto näyttää myös viimeisten 15 minuutin aikana enintään 20 km:n päässä sääasemasta havaitun salamoinnin.
+- Ennuste-välilehdellä sama tuntivalinta ohjaa tuuli-, aallokko- ja säätietoja. Valitse **Tuntiennuste → Sää**, kun haluat selata lämpötilaa, pilvisyyttä, sadetta, ukkosta ja sumua tunti tunnilta. Sääennuste pysyy sääasemalla myös silloin, kun vaihdat aaltoennusteen poijua.
+- Pilvisyys kertoo pilvien peittämän osuuden taivaasta. Sateen ja ukkosen prosentit ovat todennäköisyyksiä. Millimetrit kertovat ennustehetkeä edeltävän tunnin sademäärän. [Sateen todennäköisyys voi olla suuri myös silloin, kun ennusteessa on 0 mm sadetta.](https://www.ilmatieteenlaitos.fi/saaennustekysymyksia)
 
 ## [Pintavesikartta](https://leimis40.github.io/luoto/#kartta)
 
@@ -40,6 +48,8 @@ Selain hakee havaintoja ja malliennusteita suoraan Ilmatieteen laitoksen WFS-pal
 ## Aineistot
 
 - [Ilmatieteen laitoksen avoin data](https://www.ilmatieteenlaitos.fi/avoin-data-lisenssi) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi). Asemat on valikoitu ja ryhmitelty. Havaintoja ja ennusteita on pyöristetty ja muunnettu kuvaajiksi ja muutosluvuiksi.
+- [FMI:n havainto- ja ennustekoodit](https://www.ilmatieteenlaitos.fi/latauspalvelun-pikaohje) on muunnettu Luodon sääkuvakkeiksi ja lyhyiksi kuvauksiksi. Selkeän ja puolipilvisen sään havaintokuvakkeen aurinko tai kuu valitaan [NOAA:n aurinkokulmalaskennan](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) perusteella.
+- Palvelun tarjoaa [Mirus Electrum Oy](https://mirus-electrum.fi/). Etusivun animoitu atomilogo on sovitettu Luodon tummaan taustaan. Logo pysyy paikallaan, jos laitteessa on käytössä vähennetty liike.
 - [SYKE VESLA](https://rajapinnat.ymparisto.fi/api/vesla/2.0/) ja [satelliittitulkinnat](https://www.syke.fi/fi/ymparistotieto/avoimet-rajapinnat/satelliittihavaintojen-rajapinnat) · CC BY 4.0. Näytepisteet on ryhmitelty sääasemittain ja mittaustuloksista laskettu vertailuarvoja. Contains modified Copernicus Sentinel data (Sentinel-2 and Sentinel-3).
 - [Copernicus Marine, Itämeren fysiikka](https://doi.org/10.48670/moi-00010) ja [biogeokemia](https://doi.org/10.48670/moi-00009). Contains modified E.U. Copernicus Marine Service Information (2026).
 - [Natural Earth](https://www.naturalearthdata.com/) · public domain. Yleistetty kartta on tarkoitettu mittausasemien paikantamiseen. Pieniä saaria voi puuttua.
