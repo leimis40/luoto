@@ -4,7 +4,7 @@
 
 Suomen rannikon merisää puhelimelle ja tietokoneelle. Sivu perustuu Luodon Sailfish OS -sovellukseen.
 
-- Valitse sääasema luettelosta tai napauta aseman nimeä. Tähti siirtää aseman suosikkien kärkeen.
+- Valitse sääasema luettelosta tai napauta aseman nimeä. Tähti siirtää aseman suosikkien kärkeen. Havainnot-välilehden [maisemakuva](maisemat/) vaihtuu sääaseman mukaan. Kuva on kuvitus, joka ei kuvaa tämänhetkistä säätä.
 - Avaa pintavesi, aallokko tai vedenkorkeus valitaksesi mittauspisteen. Kartalta näet pisteiden sijainnin ja etäisyyden sääasemasta.
 - Seuraa havaintoja viimeiseltä vuorokaudelta, kolmelta tai seitsemältä päivältä. Pyyhkäise kuvaajaa, vie hiiri sen päälle tai käytä nuolinäppäimiä.
 - Vertaa tuulen ja aallokon 48 tunnin ennustetta. Valitse **Aaltoennusteen piste** -valikosta aseman oletuspiste tai aaltopoiju enintään 120 km:n päässä. Esimerkiksi Harmajalla voit verrata Suomenlinnan ja Suomenlahden poijujen sijainneille laskettuja WAM-ennusteita. Selain muistaa valinnan sääasemittain. Tuuliennuste ja Havainnot-välilehden poijuvalinta pysyvät ennallaan. Puuttuvat arvot näkyvät viivana.

@@ -115,7 +115,7 @@ function closeDialog(){
   if(focusBefore&&focusBefore.isConnected)focusBefore.focus({preventScroll:true});
 }
 function info(){
-  return '<div class="about"><h3>Luoto 1.5.0 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p>'+
+  return '<div class="about"><h3>Luoto 1.5.1 · Suomen rannikon merisää</h3><p>Luoto kokoaa 40 sääaseman, 15 poijun ja 14 vedenkorkeusaseman tiedot. Paina tähteä, niin asema nousee heti listan kärkeen. Valittu sääasema, suosikit ja mittausten välimuisti säilyvät tässä selaimessa. Luoto ei kysy sijaintiasi.</p><p>Asemakohtaiset maisemat ovat kuvituksia. Kuvissa näkyvä sää ja vuorokaudenaika eivät kerro havaintohetken oloista.</p>'+
     '<h3>Havaintojen tulkinta</h3><p>Ajat ovat Suomen aikaa. Luoto tarkistaa havainnot noin viiden minuutin ja ennusteet puolen tunnin välein sivun ollessa näkyvissä. Viiva merkitsee puuttuvaa tietoa. Kaikki poijut eivät ole käytössä talvella.</p>'+
     '<p>Automaattivalinta suosii lähintä enintään kolme tuntia vanhaa poijuhavaintoa '+buoyRadius+' km:n säteellä. Etäisyys on linnuntietä sääasemalta. Oranssi väri korostaa yli 30 km:n etäisyyttä tai vanhaa mittausta.</p>'+
     '<p>Ennuste-välilehdellä voit valita WAM-mallin aaltoennusteen aseman oletuspisteeseen tai aaltopoijun kohdalle '+buoyRadius+' km:n säteellä. Selain muistaa valinnan sääasemittain. Valinta ei muuta tuuliennustetta eikä havaintojen poijua.</p>'+
@@ -144,7 +144,7 @@ function heading(full=false){
 }
 function hero(){
   const [stamp,w,g,a,temp,pressure,rh]=view.obs;
-  return '<div class="hero panel">'+heading(true)+'<div class="wind"><div><div class="windlabel">'+icon("wind",19)+' Keskituuli</div><strong>'+round(w)+'</strong> <span>m/s</span></div><div class="gust">Puuska<b>'+val(g,"m/s")+'</b></div></div>'+compass(a)+
+  return '<div class="hero panel" style="--maisema:url(maisemat/'+site.id+'.webp)">'+heading(true)+'<div class="wind"><div><div class="windlabel">'+icon("wind",19)+' Keskituuli</div><strong>'+round(w)+'</strong> <span>m/s</span></div><div class="gust">Puuska<b>'+val(g,"m/s")+'</b></div></div>'+compass(a)+
     '<div class="weatherRow"><span title="Ilman lämpötila">'+icon("temp",18)+val(temp,"°C")+'</span><span title="Ilmankosteus">'+icon("water",17)+val(rh,"%",0)+'</span><span title="Ilmanpaine">'+icon("pressure",18)+val(pressure,"hPa",0)+'</span></div></div>';
 }
 function tile(key){
